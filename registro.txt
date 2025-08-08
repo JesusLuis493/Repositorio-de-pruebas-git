@@ -1,0 +1,5 @@
+[Registro de consultas]
+Fecha actual: 
+Año actual: 2025
+Mes actual: 8
+Día del mes: 4

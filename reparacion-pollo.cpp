@@ -6,6 +6,7 @@ class Servicio
 {
 private:
     string reparacion;
+    string Clinete;
     string fecha;
     int costo;
     int adelanto;
@@ -14,9 +15,10 @@ private:
     int total;
 public:
     Servicio() {} // Constructor vacío
-    Servicio(string reparacion, string fecha, int costo, int adelanto, int Mobra, string materiales, int total) 
+    Servicio(string reparacion, string Clinete, string fecha, int costo, int adelanto, int Mobra, string materiales, int total) 
     {
         this->reparacion = reparacion;
+        this->Clinete = Clinete;
         this->fecha = fecha;
         this->costo = costo;
         this->adelanto = adelanto;
@@ -30,6 +32,7 @@ public:
         cout << "[Datos del servicio]" << endl;
         cout << "----------------------------" << endl;
         cout << "Reparacion: " << reparacion << endl;
+        cout << "Nombre del cliente: " << Clinete <<endl;
         cout << "Fecha de la reparacion: " << fecha << endl;
         cout << "Adelanto recibido: " << adelanto << endl;
         cout << "Costo del material : " << costo << endl;
@@ -43,6 +46,7 @@ public:
         fichero << "[Datos del servicio]" << endl;
         fichero << "----------------------------" << endl;
         fichero << "Reparacion: " << reparacion << endl;
+        fichero << "Nombre del cliente: " << Clinete <<endl; 
         fichero << "Fecha de la reparacion: " << fecha << endl;
         fichero << "Adelanto recibido: " << adelanto << endl;
         fichero << "Costo del material : " << costo << endl;
@@ -72,12 +76,16 @@ int main()
         {
             case 1: 
             {
-                string reparacion, fecha, materiales;
+                string reparacion, fecha, materiales, Clinete;
                 int costo, adelanto, Mobra, total;
 
                 cout << "----------------------" << endl;
                 cout << "Reparacion: ";
                 getline(cin, reparacion);
+
+                 cout << "Nombre del cliente: ";
+                 cin >> Clinete;
+                
 
                 cout << "Fecha de la reparacion: ";
                 getline(cin, fecha);
@@ -98,7 +106,7 @@ int main()
 
                 cout << "precio total = " << (total = (costo + Mobra) - adelanto) << endl;
 
-                nuevoServicio = Servicio(reparacion, fecha, costo, adelanto, Mobra, materiales, total);
+                nuevoServicio = Servicio(reparacion, Clinete, fecha, costo, adelanto, Mobra, materiales, total);
                 creado = true; // Ya hay servicio creado
 
                 cout << "Nuevo registro creado.\n";
